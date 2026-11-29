@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F7FB">
+  <meta name="description" content="Your Hakim patient dashboard. See upcoming appointments, active medical cases, prescriptions, lab results, care instructions, and suggested providers in one place.">
+  <title>Home — Hakim Patient Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="dashboard.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Icon system -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="12" fill="currentColor"/>
+      <rect x="10.6" y="10" width="4.8" height="20" rx="2.4" fill="#fff"/>
+      <rect x="24.6" y="10" width="4.8" height="20" rx="2.4" fill="#fff"/>
+      <rect x="10.6" y="17.6" width="18.8" height="4.8" rx="2.4" fill="#fff"/>
+      <rect x="17.6" y="13.4" width="4.8" height="13.2" rx="2.4" fill="#fff"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M9.5 20.5v-6h5v6"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.2a2 2 0 0 1 1.6.8l.9 1.2h7.3A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-11Z"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7-2.5 8.5h17C20.5 15.5 18 14.5 18 8.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 17.5h.01"/><path d="M12 17.5h.01"/>
+    </symbol>
+    <symbol id="i-calendar-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/><path d="M12 13v5"/><path d="M9.5 15.5h5"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.5 2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 16h14"/><path d="M4.5 16 5.8 10.8A2 2 0 0 1 7.7 9.3h8.6a2 2 0 0 1 1.9 1.5L19.5 16v4h-2.2"/><path d="M7 20H4.5v-4"/><circle cx="7.5" cy="16.5" r="1"/><circle cx="16.5" cy="16.5" r="1"/>
+    </symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="20" cy="10.5" r="2.5"/>
+    </symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 21V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15"/><path d="M16 10h2a2 2 0 0 1 2 2v9"/><path d="M2 21h20"/><path d="M8 8h4"/><path d="M10 6v4"/><path d="M8 14h1"/><path d="M13 14h1"/><path d="M8 18h1"/><path d="M13 18h1"/>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 3h6"/><path d="M10 3v5.5L4.9 18a2.2 2.2 0 0 0 1.9 3.3h10.4a2.2 2.2 0 0 0 1.9-3.3L14 8.5V3"/><path d="M7.5 14h9"/>
+    </symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/>
+    </symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 3.5 12.8 9l5.5 1.8-5.5 1.8L11 18l-1.8-5.4L3.7 10.8 9.2 9 11 3.5Z"/><path d="m18.5 15.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4.5 12.5 5 5 10-11"/>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7 5.5-5.8"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 19 5.8v5.4c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V5.8L12 3Z"/><path d="m9 12 2.1 2.1L15.5 10"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4"/><path d="M19 12H9"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.4 1.8c-.9.8-1.9 1.2-1.9 2.7"/><path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.5 3h3l1.5 4-2 1.4a12.5 12.5 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.7 16.7 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/>
+    </symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5"/><path d="M12 18h.01"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14"/><path d="M5 12h14"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h15"/><path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 6 12 12"/><path d="M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21.5 2.5-7 19-4-8-8-4 19-7Z"/><path d="M21.5 2.5 10.5 13.5"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#portalMain">Skip to main content</a>
+
+  <div class="portal-shell" id="portalShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Patient portal navigation">
+      <div class="sidebar-head">
+        <a class="brand" href="dashboard.html" aria-label="Hakim patient portal home">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand-word" aria-hidden="true">Hak<span class="brand-i">&#305;<span class="brand-dot"></span></span>m</span>
+        </a>
+        <span class="sidebar-caption">Patient portal</span>
+        <button class="sidebar-close" type="button" id="sidebarClose" aria-label="Close navigation">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="side-nav" aria-label="Portal sections">
+          <span class="side-label">Your portal</span>
+          <a class="side-link is-active" href="dashboard.html" aria-current="page">
+            <span class="side-ic"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+            Home
+            <span class="side-now">Today</span>
+          </a>
+          <a class="side-link" href="#case-section" data-side-link>
+            <span class="side-ic"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            Cases
+            <span class="side-count">1</span>
+          </a>
+          <a class="side-link" href="#care-plan" data-side-link>
+            <span class="side-ic"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+            Instructions
+            <span class="side-count" id="sideInstructionCount">2</span>
+          </a>
+          <button class="side-link" type="button" data-open-profile>
+            <span class="side-ic"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+            Profile
+            <svg class="icon side-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </nav>
+
+        <div class="side-divider"></div>
+
+        <div class="health-card">
+          <div class="health-card-head">
+            <span>Health snapshot</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          </div>
+          <div class="health-row"><span>Blood type</span><strong>O+</strong></div>
+          <div class="health-row"><span>Allergies</span><strong class="health-alert">Penicillin</strong></div>
+          <div class="health-row"><span>Conditions</span><strong>Hyperlipidemia</strong></div>
+          <button class="health-link" type="button" data-open-profile>View full profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+
+        <div class="care-team-card">
+          <div class="care-team-head">
+            <span>Your care team</span>
+            <span class="care-team-count">2</span>
+          </div>
+          <div class="care-team-row">
+            <img src="assets/doctor.jpg" alt="">
+            <div><strong>Dr. Omar Haddad</strong><span>Cardiology</span></div>
+          </div>
+          <div class="care-team-row">
+            <span class="care-team-initials">SM</span>
+            <div><strong>Sara Mansour</strong><span>Care coordinator</span></div>
+          </div>
+          <a class="health-link" href="mailto:support@hakim.health">Message your care team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="support-card">
+          <span class="support-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+          <div class="support-copy"><strong>Need a hand?</strong><p>Our care team is one message away.</p></div>
+          <a href="mailto:support@hakim.health" aria-label="Message Hakim support"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+
+        <button class="sidebar-user" type="button" data-open-profile>
+          <img src="assets/patient.jpg" alt="">
+          <span class="sidebar-user-text"><strong>Lina Ahmed</strong><small>Patient · HK-20481</small></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+
+        <div class="sidebar-meta">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Secure session</span>
+          <a href="index.html" aria-label="Sign out of the patient portal"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+    <!-- Main portal -->
+    <div class="portal-main" id="portalMainShell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <a class="topbar-brand" href="dashboard.html" aria-label="Hakim patient portal home">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-word" aria-hidden="true">Hak<span class="brand-i">&#305;<span class="brand-dot"></span></span>m</span>
+          </a>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span>Patient portal</span>
+            <i aria-hidden="true">/</i>
+            <strong>Home</strong>
+          </nav>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm topbar-book" type="button" data-scroll-target=".providers">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar-plus"/></svg>
+            <span>Book appointment</span>
+          </button>
+          <button class="icon-btn" type="button" id="bellBtn" aria-label="View notifications, 2 unread">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="notif-badge" id="bellBadge">2</span>
+          </button>
+          <a class="icon-btn help-btn" href="mailto:support@hakim.health" aria-label="Contact support">
+            <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+          </a>
+          <button class="user-chip" type="button" data-open-profile aria-label="Open profile for Lina Ahmed">
+            <img src="assets/patient.jpg" alt="">
+            <span class="user-chip-name">Lina</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="portal-content" id="portalMain">
+        <section class="welcome" aria-labelledby="welcomeTitle">
+          <div class="welcome-main">
+            <p class="date-line"><span class="date-dot" aria-hidden="true"></span>Thursday, 2 July 2026</p>
+            <h1 id="welcomeTitle">Good morning, <em>Lina</em>.</h1>
+            <p class="welcome-sub">Your follow-up with Dr. Haddad is tomorrow at 10:00 AM. Here’s what needs your attention today.</p>
+          </div>
+          <div class="welcome-stats" role="group" aria-label="Care at a glance">
+            <a class="stat" href="#appointment">
+              <span class="stat-icon stat-purple"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <span><small>Next visit</small><strong>Tomorrow · 10:00</strong></span>
+              <svg class="icon stat-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+            <a class="stat" href="#care-plan">
+              <span class="stat-icon stat-mint"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+              <span><small>Today’s care</small><strong id="statCare">1 of 3 done</strong></span>
+              <svg class="icon stat-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+            <a class="stat" href="#notifications">
+              <span class="stat-icon stat-amber"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+              <span><small>Updates</small><strong id="statUpdates">2 unread</strong></span>
+              <svg class="icon stat-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="search-card" id="care-search" aria-label="Find care">
+          <form class="care-search" id="careSearch" role="search">
+            <div class="search-field">
+              <svg class="icon search-ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="Search doctors, services, or symptoms…" autocomplete="off" aria-label="Search for care">
+              <span class="search-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Riyadh</span>
+              <button class="search-btn" type="submit">
+                <span>Search</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+
+            <div class="search-footer">
+              <div class="search-cats" role="group" aria-label="Filter search by service">
+                <button class="cat is-active" type="button" data-category="all"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>All</button>
+                <button class="cat" type="button" data-category="doctors"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg>Doctors</button>
+                <button class="cat" type="button" data-category="hospitals"><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg>Hospitals</button>
+                <button class="cat" type="button" data-category="laboratories"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Labs</button>
+                <button class="cat" type="button" data-category="radiology"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Radiology</button>
+                <button class="cat" type="button" data-category="pharmacies"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg>Pharmacies</button>
+              </div>
+              <span class="search-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Private search</span>
+            </div>
+
+            <div class="search-suggestions" id="searchSuggestions" hidden>
+              <div class="suggestions-head">
+                <span id="suggestionsLabel">Suggested care</span>
+                <button class="suggestions-close" type="button" id="closeSuggestions" aria-label="Close search suggestions">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+              </div>
+              <div class="suggestions-list">
+                <button class="suggestion" type="button" data-category="doctors" data-featured="true" data-search-name="Dr. Omar Haddad">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+                  <span class="suggestion-text"><strong>Dr. Omar Haddad</strong><span>Cardiology · Ibn Sina Medical Center</span></span>
+                  <span class="suggestion-tag">Doctor</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="hospitals" data-featured="true" data-search-name="Al Noor Hospital">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg></span>
+                  <span class="suggestion-text"><strong>Al Noor Hospital</strong><span>2.1 km · Open 24/7</span></span>
+                  <span class="suggestion-tag">Hospital</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="laboratories" data-featured="true" data-search-name="Lipid panel">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
+                  <span class="suggestion-text"><strong>Lipid panel</strong><span>Laboratory test · Results in 24h</span></span>
+                  <span class="suggestion-tag">Lab</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="pharmacies" data-featured="true" data-search-name="Nahdi Pharmacy">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg></span>
+                  <span class="suggestion-text"><strong>Nahdi Pharmacy</strong><span>Delivery available · 1.2 km</span></span>
+                  <span class="suggestion-tag">Pharmacy</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+
+                <button class="suggestion" type="button" data-category="doctors" data-search-name="Dr. Amara Okafor">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+                  <span class="suggestion-text"><strong>Dr. Amara Okafor</strong><span>Endocrinology · Al Noor Medical Center</span></span>
+                  <span class="suggestion-tag">Doctor</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="doctors" data-search-name="Dr. Nadia Karim">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+                  <span class="suggestion-text"><strong>Dr. Nadia Karim</strong><span>Dermatology · Al Noor Clinic</span></span>
+                  <span class="suggestion-tag">Doctor</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="doctors" data-search-name="Dr. Samuel Adeyemi">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+                  <span class="suggestion-text"><strong>Dr. Samuel Adeyemi</strong><span>Family medicine · Ibn Sina Medical Center</span></span>
+                  <span class="suggestion-tag">Doctor</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="hospitals" data-search-name="Ibn Sina Medical Center">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg></span>
+                  <span class="suggestion-text"><strong>Ibn Sina Medical Center</strong><span>Olaya District · 4.2 km</span></span>
+                  <span class="suggestion-tag">Hospital</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="laboratories" data-search-name="HbA1c">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
+                  <span class="suggestion-text"><strong>HbA1c</strong><span>Laboratory test · Walk-in</span></span>
+                  <span class="suggestion-tag">Lab</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="radiology" data-search-name="Chest X-ray">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+                  <span class="suggestion-text"><strong>Chest X-ray</strong><span>Radiology · Al Noor Imaging</span></span>
+                  <span class="suggestion-tag">Imaging</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="radiology" data-search-name="MRI scan">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+                  <span class="suggestion-text"><strong>MRI scan</strong><span>Radiology · Ibn Sina Medical Center</span></span>
+                  <span class="suggestion-tag">Imaging</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="suggestion" type="button" data-category="pharmacies" data-search-name="Al Dawaa Pharmacy">
+                  <span class="suggestion-icon"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg></span>
+                  <span class="suggestion-text"><strong>Al Dawaa Pharmacy</strong><span>Open until 11 PM · 1.8 km</span></span>
+                  <span class="suggestion-tag">Pharmacy</span>
+                  <svg class="icon suggestion-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+              </div>
+              <p class="suggestions-empty" id="suggestionsEmpty" hidden>No matches in your area yet. Try a specialty, clinic, or service.</p>
+              <div class="suggestions-foot"><span>Showing care near Riyadh</span><span>5 care services</span></div>
+            </div>
+          </form>
+        </section>
+
+        <div class="portal-grid">
+          <div class="portal-col portal-col-main">
+            <!-- Upcoming appointment -->
+            <section class="card appt-card" id="appointment" aria-labelledby="apptTitle">
+              <div class="appt-top">
+                <div>
+                  <h2 class="appt-label" id="apptTitle">Next appointment</h2>
+                  <p class="appt-day">Tomorrow · Friday, 3 July</p>
+                </div>
+                <span class="status-pill"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Confirmed</span>
+              </div>
+
+              <div class="appt-body">
+                <div class="appt-info">
+                  <div class="appt-doctor">
+                    <span class="appt-avatar"><img src="assets/doctor.jpg" alt=""></span>
+                    <div><h3>Dr. Omar Haddad</h3><p>Cardiology · Ibn Sina Medical Center</p></div>
+                  </div>
+                  <div class="appt-meta">
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>10:00 – 10:45 AM</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Olaya District, Riyadh</span>
+                  </div>
+                </div>
+
+                <div class="appt-travel">
+                  <div class="travel-head"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Time to leave</div>
+                  <strong>9:30 AM</strong>
+                  <span>18 min drive · 4.2 km</span>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Ibn+Sina+Medical+Center+Riyadh" target="_blank" rel="noopener">Directions <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+              </div>
+
+              <div class="appt-foot">
+                <button class="appt-details-btn" type="button" id="apptDetailsBtn" aria-expanded="false" aria-controls="apptDetails">
+                  View details
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </button>
+                <a class="appt-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cardiology+follow-up+with+Dr.+Omar+Haddad&amp;dates=20260703T070000Z%2F20260703T074500Z&amp;details=Bring+your+medication+list+and+latest+lab+report.&amp;location=Ibn+Sina+Medical+Center%2C+Riyadh" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Add to calendar
+                </a>
+              </div>
+
+              <div class="appt-details" id="apptDetails" hidden>
+                <div class="appt-detail-grid">
+                  <div><span>Booking ref.</span><strong>HK-88291</strong></div>
+                  <div><span>Payment</span><strong>Paid online</strong></div>
+                  <div><span>Arrival</span><strong>By 9:50 AM</strong></div>
+                  <div><span>Visit</span><strong>In person</strong></div>
+                </div>
+                <p class="appt-note">Bring your medication list and latest lab report. Both documents are connected to your case.</p>
+                <p class="appt-contact-line">Need to reschedule? <a class="appt-contact" href="tel:+966112345678">Call&nbsp;the&nbsp;clinic</a></p>
+              </div>
+            </section>
+
+            <!-- Quick actions -->
+            <section class="card quick-card" aria-labelledby="quickTitle">
+              <div class="card-head">
+                <div><h2 id="quickTitle">Quick actions</h2><p class="card-sub">Where would you like to go?</p></div>
+                <button class="text-link" type="button" data-search-launch="all">All services <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-item" type="button" data-search-launch="doctors">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"/></svg></span><span>Find a doctor</span>
+                </button>
+                <button class="quick-item" type="button" data-scroll-target=".providers">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar-plus"/></svg></span><span>Book a visit</span>
+                </button>
+                <button class="quick-item" type="button" data-search-launch="hospitals">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-hospital"/></svg></span><span>Find a hospital</span>
+                </button>
+                <button class="quick-item" type="button" data-search-launch="laboratories">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span>Lab tests</span>
+                </button>
+                <button class="quick-item" type="button" data-search-launch="radiology">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span><span>Radiology</span>
+                </button>
+                <button class="quick-item" type="button" data-search-launch="pharmacies">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg></span><span>Pharmacy</span>
+                </button>
+                <button class="quick-item" type="button" data-scroll-target="#case-section">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span><span>My cases</span>
+                </button>
+                <button class="quick-item" type="button" data-scroll-target="#care-plan">
+                  <span class="quick-ic"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span><span>Instructions</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Active case -->
+            <section class="card case-card" id="case-section" aria-labelledby="caseTitle">
+              <div class="card-head">
+                <div class="title-with-badge"><h2 id="caseTitle">Active case</h2><span class="soft-badge">1 active</span></div>
+                <span class="case-updated"><i aria-hidden="true"></i>Updated 2 days ago</span>
+              </div>
+              <div class="case-title-row">
+                <div><h3>Chest pain evaluation</h3><p>Dr. Omar Haddad · Cardiology</p></div>
+                <span class="case-state">In follow-up</span>
+              </div>
+
+              <ol class="case-steps" aria-label="Case progress">
+                <li class="is-done"><span class="case-node"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Visit</span></li>
+                <li class="is-done"><span class="case-node"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Diagnosis</span></li>
+                <li class="is-done"><span class="case-node"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Treatment</span></li>
+                <li class="is-done"><span class="case-node"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Tests</span></li>
+                <li class="is-current" aria-current="step"><span class="case-node"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Follow-up</span></li>
+              </ol>
+
+              <div class="case-lower">
+                <div class="case-next">
+                  <span class="case-next-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                  <div>
+                    <span class="mini-label">Next step</span>
+                    <strong>Follow-up tomorrow, 10:00 AM</strong>
+                    <p>Bring your latest lab report and medication list.</p>
+                  </div>
+                  <button class="btn btn-soft btn-xs" type="button" aria-label="View appointment" data-scroll-target="#appointment">View</button>
+                </div>
+                <div class="case-attached">
+                  <span class="mini-label">Attached</span>
+                  <div class="attach-row">
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>2 results</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg>1 prescription</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>4 notes</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="portal-col portal-col-rail">
+            <!-- Ask Hakim -->
+            <section class="card ai-card" aria-labelledby="aiTitle">
+              <div class="ai-head">
+                <div class="ai-identity">
+                  <span class="ai-avatar"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+                  <div><h2 id="aiTitle">Ask Hakim</h2><p><i aria-hidden="true"></i>AI health guide</p></div>
+                </div>
+                <span class="ai-beta">Beta</span>
+              </div>
+              <div class="ai-message">
+                <span class="ai-message-mark"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+                <p>Your lab results are ready. I can explain what changed and help you prepare for tomorrow’s follow-up.</p>
+              </div>
+              <div class="ai-prompts">
+                <button type="button" data-ai-prompt="Explain my results">Explain my results</button>
+                <button type="button" data-ai-prompt="Help me prepare for my visit">Prepare for my visit</button>
+                <button type="button" data-ai-prompt="Find a specialist">Find a specialist</button>
+              </div>
+              <button class="ai-open" type="button" data-open-ai>
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <span>Ask anything about your care…</span>
+                <span class="ai-send"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
+              </button>
+              <p class="ai-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Guidance, not diagnosis. For urgent concerns, contact local emergency services.</p>
+            </section>
+
+            <!-- Notifications -->
+            <section class="card notif-card" id="notifications" aria-labelledby="notifTitle">
+              <div class="card-head">
+                <div class="title-with-badge"><h2 id="notifTitle">Notifications</h2><span class="soft-badge soft-badge-purple" id="notifCount">2 new</span></div>
+                <button class="mark-all" type="button" id="markAllBtn">Mark all read</button>
+              </div>
+              <ul class="notif-list">
+                <li>
+                  <button class="notif-item is-unread" type="button" data-notif data-target="#case-section">
+                    <span class="notif-icon notif-mint"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
+                    <span class="notif-text"><strong>Lab results are ready</strong><span>Lipid panel · 2 days ago</span></span>
+                    <i class="notif-dot" aria-hidden="true"></i>
+                  </button>
+                </li>
+                <li>
+                  <button class="notif-item is-unread" type="button" data-notif data-target="#appointment">
+                    <span class="notif-icon notif-purple"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                    <span class="notif-text"><strong>Follow-up confirmed</strong><span>Tomorrow, 10:00 AM with Dr. Haddad</span></span>
+                    <i class="notif-dot" aria-hidden="true"></i>
+                  </button>
+                </li>
+                <li>
+                  <button class="notif-item" type="button" data-notif data-target="#care-plan">
+                    <span class="notif-icon notif-amber"><svg class="icon" aria-hidden="true"><use href="#i-pill"/></svg></span>
+                    <span class="notif-text"><strong>Prescription reminder</strong><span>Atorvastatin · tonight at 8:00 PM</span></span>
+                    <i class="notif-dot" aria-hidden="true"></i>
+                  </button>
+                </li>
+              </ul>
+              <p class="notif-status" id="notifStatus" aria-live="polite"></p>
+            </section>
+
+            <!-- Today's care -->
+            <section class="card care-card" id="care-plan" aria-labelledby="careTitle">
+              <div class="card-head">
+                <div><h2 id="careTitle">Today’s care</h2><p class="card-sub">Thursday, 2 July</p></div>
+                <span class="care-count" id="careCount">1 of 3 done</span>
+              </div>
+              <div class="care-bar" aria-hidden="true"><span id="careBar"></span></div>
+              <ul class="care-list">
+                <li>
+                  <label class="care-task is-done">
+                    <input type="checkbox" checked>
+                    <span class="task-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <span class="task-text"><strong>Review your lab results</strong><span>Lipid panel · 2 days ago</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="care-task">
+                    <input type="checkbox">
+                    <span class="task-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <span class="task-text"><strong>Take Atorvastatin 20 mg</strong><span>Tonight at 8:00 PM</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="care-task">
+                    <input type="checkbox">
+                    <span class="task-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <span class="task-text"><strong>Prepare for tomorrow’s visit</strong><span>Medication list + lab report</span></span>
+                  </label>
+                </li>
+              </ul>
+              <div class="care-foot">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>From Dr. Haddad’s instructions</span>
+                <a href="#case-section">View case <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+              <p class="sr-only" id="careStatus" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+
+        <!-- Suggested providers -->
+        <section class="providers" aria-labelledby="providersTitle">
+          <div class="provider-head">
+            <div>
+              <h2 id="providersTitle">Suggested for you</h2>
+              <p>Based on your care history and location.</p>
+            </div>
+            <button class="text-link" type="button" data-search-launch="doctors">See all doctors <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+
+          <div class="provider-grid">
+            <article class="provider-card">
+              <div class="provider-top">
+                <span class="provider-avatar"><img src="assets/provider-amara.jpg" alt=""></span>
+                <div class="provider-name"><h3>Dr. Amara Okafor</h3><p>Endocrinology</p></div>
+                <span class="provider-rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>4.9</span>
+              </div>
+              <span class="provider-reason"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Recommended for cholesterol care</span>
+              <div class="provider-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Al Noor Medical Center · 3.4 km</span>
+                <span class="availability"><i aria-hidden="true"></i>Mon, 6 July · 9:30 AM</span>
+              </div>
+              <div class="provider-foot">
+                <button class="btn btn-primary btn-xs" type="button" aria-label="Book with Dr. Amara Okafor" data-provider-book="Dr. Amara Okafor|Endocrinology|assets/provider-amara.jpg|Monday, 6 July">Book</button>
+                <button class="provider-link" type="button" aria-label="View Dr. Amara Okafor’s profile" data-provider-search="Dr. Amara Okafor">View profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-top">
+                <span class="provider-avatar"><img src="assets/provider-samuel.jpg" alt=""></span>
+                <div class="provider-name"><h3>Dr. Samuel Adeyemi</h3><p>Family medicine</p></div>
+                <span class="provider-rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>4.8</span>
+              </div>
+              <span class="provider-reason"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Good fit for preventive care</span>
+              <div class="provider-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ibn Sina Medical Center · 4.2 km</span>
+                <span class="availability"><i aria-hidden="true"></i>Tue, 7 July · 11:00 AM</span>
+              </div>
+              <div class="provider-foot">
+                <button class="btn btn-primary btn-xs" type="button" aria-label="Book with Dr. Samuel Adeyemi" data-provider-book="Dr. Samuel Adeyemi|Family medicine|assets/provider-samuel.jpg|Tuesday, 7 July">Book</button>
+                <button class="provider-link" type="button" aria-label="View Dr. Samuel Adeyemi’s profile" data-provider-search="Dr. Samuel Adeyemi">View profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </article>
+
+            <article class="provider-card">
+              <div class="provider-top">
+                <span class="provider-avatar provider-avatar-initials">NK</span>
+                <div class="provider-name"><h3>Dr. Nadia Karim</h3><p>Dermatology</p></div>
+                <span class="provider-rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>4.9</span>
+              </div>
+              <span class="provider-reason"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Popular for annual skin checks</span>
+              <div class="provider-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Al Noor Clinic · 2.1 km</span>
+                <span class="availability"><i aria-hidden="true"></i>Wed, 8 July · 2:30 PM</span>
+              </div>
+              <div class="provider-foot">
+                <button class="btn btn-primary btn-xs" type="button" aria-label="Book with Dr. Nadia Karim" data-provider-book="Dr. Nadia Karim|Dermatology||Wednesday, 8 July">Book</button>
+                <button class="provider-link" type="button" aria-label="View Dr. Nadia Karim’s profile" data-provider-search="Dr. Nadia Karim">View profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="portal-footer">
+          <div class="portal-footer-note">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Your information is private and encrypted.</span>
+            <span>Hakim is not an emergency service. For urgent help, contact local emergency services.</span>
+          </div>
+          <div class="portal-footer-links">
+            <span>© 2026 Hakim Health</span>
+            <a href="index.html">hakim.health</a>
+            <a href="index.html#faq">Privacy</a>
+            <a href="index.html#faq">Terms</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared drawer scrim -->
+  <div class="drawer-scrim" id="drawerScrim" data-close-drawer aria-hidden="true"></div>
+
+  <!-- Profile drawer -->
+  <aside class="drawer profile-drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle" inert>
+    <div class="drawer-head">
+      <div><span class="drawer-eyebrow">Your account</span><h2 id="profileDrawerTitle">Profile</h2></div>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body profile-body">
+      <div class="profile-hero">
+        <span class="profile-avatar"><img src="assets/patient.jpg" alt=""></span>
+        <div>
+          <h3>Lina Ahmed</h3>
+          <p>Patient ID · HK-20481</p>
+          <span class="profile-verified"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Verified patient</span>
+        </div>
+      </div>
+
+      <section class="profile-section">
+        <h3>Personal information</h3>
+        <div class="profile-row"><span>Date of birth</span><strong>14 March 1992</strong></div>
+        <div class="profile-row"><span>Phone</span><strong>+966 55 123 4567</strong></div>
+        <div class="profile-row"><span>Email</span><strong>lina.ahmed@example.com</strong></div>
+        <div class="profile-row"><span>Location</span><strong>Riyadh, Saudi Arabia</strong></div>
+      </section>
+
+      <section class="profile-section">
+        <h3>Medical information</h3>
+        <div class="profile-med-grid">
+          <div><span>Blood type</span><strong>O+</strong></div>
+          <div><span>Conditions</span><strong>Hyperlipidemia</strong></div>
+          <div class="profile-med-wide"><span>Allergies</span><strong class="profile-alert">Penicillin</strong></div>
+          <div class="profile-med-wide"><span>Current medication</span><strong>Atorvastatin 20 mg · nightly</strong></div>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <h3>Emergency contact</h3>
+        <div class="profile-contact">
+          <span class="profile-contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <div><strong>Omar Ahmed</strong><span>Brother · +966 55 987 6543</span></div>
+          <a href="tel:+966559876543" aria-label="Call emergency contact"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <h3>Privacy &amp; permissions</h3>
+        <div class="profile-privacy">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p>Only you and your care team can access your medical information. You control what is shared.</p>
+        </div>
+      </section>
+
+      <div class="profile-actions">
+        <a class="btn btn-ghost" href="index.html">Sign out</a>
+        <a class="text-link" href="mailto:support@hakim.health">Request a change <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Ask Hakim drawer -->
+  <aside class="drawer ai-drawer" id="hakimDrawer" role="dialog" aria-modal="true" aria-labelledby="hakimDrawerTitle" inert>
+    <div class="drawer-head ai-drawer-head">
+      <div class="ai-drawer-identity">
+        <span class="ai-avatar"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+        <div>
+          <h2 id="hakimDrawerTitle">Ask Hakim</h2>
+          <p><i aria-hidden="true"></i>AI health guide · online</p>
+        </div>
+      </div>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="Close Ask Hakim">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="ai-chat" id="aiChat" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-row chat-assistant">
+        <span class="chat-avatar"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+        <div class="chat-bubble">
+          <span class="chat-meta">Ask Hakim</span>
+          <p>Hi Lina. I can help you understand your results, get ready for an appointment, or find care. What would you like to do?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-chat-prompts">
+      <button type="button" data-ai-prompt="Explain my results">Explain my results</button>
+      <button type="button" data-ai-prompt="Help me prepare for my visit">Prepare for my visit</button>
+      <button type="button" data-ai-prompt="Find a specialist">Find a specialist</button>
+    </div>
+
+    <form class="ai-chat-form" id="aiChatForm">
+      <input id="aiChatInput" type="text" placeholder="Ask about your care…" autocomplete="off" aria-label="Ask Hakim a question">
+      <button type="submit" aria-label="Send message"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </form>
+    <p class="ai-drawer-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Guidance, not diagnosis. For emergencies, contact local emergency services.</p>
+  </aside>
+
+  <!-- Quick booking dialog -->
+  <div class="book-layer" id="bookLayer" inert>
+    <div class="book-backdrop" data-close-booking></div>
+    <div class="book-dialog" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+      <button class="book-close" type="button" data-close-booking aria-label="Close booking dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+
+      <div class="book-head">
+        <span class="book-head-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar-plus"/></svg></span>
+        <div>
+          <h2 id="bookTitle">Book an appointment</h2>
+          <p>Choose a time that works for you.</p>
+        </div>
+      </div>
+
+      <div class="book-provider">
+        <span class="book-avatar" id="bookAvatar"></span>
+        <div><strong id="bookDoctor">Dr. Amara Okafor</strong><span id="bookSpecialty">Endocrinology</span></div>
+      </div>
+
+      <div id="bookFormView">
+        <fieldset class="book-group">
+          <legend>Choose a day</legend>
+          <div class="book-chips" id="bookDates">
+            <button type="button" data-book-date="Monday, 6 July" aria-pressed="false">Mon<span>6 July</span></button>
+            <button type="button" data-book-date="Tuesday, 7 July" aria-pressed="false">Tue<span>7 July</span></button>
+            <button type="button" data-book-date="Wednesday, 8 July" aria-pressed="false">Wed<span>8 July</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="book-group">
+          <legend>Choose a time</legend>
+          <div class="book-chips book-chips-times" id="bookTimes">
+            <button type="button" data-book-time="9:30 AM" aria-pressed="false">9:30 AM</button>
+            <button type="button" data-book-time="11:00 AM" aria-pressed="false">11:00 AM</button>
+            <button type="button" data-book-time="2:30 PM" aria-pressed="false">2:30 PM</button>
+            <button type="button" data-book-time="4:00 PM" aria-pressed="false">4:00 PM</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="book-group">
+          <legend>Payment</legend>
+          <div class="book-payment">
+            <label>
+              <input type="radio" name="bookPayment" value="Pay online" checked>
+              <span>Pay online</span>
+              <small>Secure card payment</small>
+            </label>
+            <label>
+              <input type="radio" name="bookPayment" value="Pay at provider">
+              <span>Pay at provider</span>
+              <small>Settle at the clinic</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary book-confirm" id="bookConfirm" type="button" disabled>Confirm booking</button>
+        <p class="book-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Preview only — no real appointment will be booked.</p>
+      </div>
+
+      <div class="book-success" id="bookSuccess" hidden>
+        <span class="book-success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+        <h3 id="bookSuccessTitle" tabindex="-1">Appointment requested</h3>
+        <p id="bookSuccessCopy"></p>
+        <p class="book-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>This is a preview — no appointment was booked.</p>
+        <button class="btn btn-primary book-success-btn" type="button" data-close-booking>Back to dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -245,8 +245,8 @@
       authSuccess.hidden = false;
       authSuccessTitle.textContent = isSignup ? 'You\u2019re on your way.' : 'Welcome back.';
       authSuccessCopy.textContent = isSignup
-        ? `In the live portal, we\u2019d send a confirmation link to ${email}.`
-        : 'In the live portal, you\u2019d continue straight to your health home.';
+        ? `In the live portal, we\u2019d send a confirmation link to ${email}. For this preview, step into Lina\u2019s dashboard.`
+        : 'You\u2019re signed in. For this preview, step into Lina\u2019s patient dashboard.';
       authCard.setAttribute('aria-labelledby', 'authSuccessTitle');
       authCard.removeAttribute('aria-describedby');
       authSuccessTitle.focus({ preventScroll: true });

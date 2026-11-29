@@ -1019,7 +1019,10 @@
         <h2 id="authSuccessTitle" tabindex="-1">You&rsquo;re on your way.</h2>
         <p class="auth-success-copy" id="authSuccessCopy"></p>
         <p class="auth-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>This is a design preview — no details were stored.</p>
-        <button class="btn btn-primary auth-success-btn" type="button" data-auth-close>Back to Hakim</button>
+        <div class="auth-success-actions">
+          <a class="btn btn-primary auth-success-btn" href="dashboard.html">Open patient dashboard <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <button class="btn btn-ghost auth-success-back" type="button" data-auth-close>Back to Hakim</button>
+        </div>
       </div>
     </div>
   </div>

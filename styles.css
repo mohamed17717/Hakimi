@@ -2383,7 +2383,9 @@ body.auth-open { overflow: hidden; }
 .auth-success h2:focus { outline: none; }
 .auth-success-copy { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .auth-success .auth-note { margin-top: 12px; }
-.auth-success-btn { width: 100%; height: 46px; margin-top: 20px; }
+.auth-success-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.auth-success-btn { width: 100%; height: 46px; }
+.auth-success-back { width: 100%; height: 42px; }
 
 /* ==========================================================================
    Reveal animation
